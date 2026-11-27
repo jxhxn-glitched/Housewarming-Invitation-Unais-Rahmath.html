@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Housewarming Invitation — Unais ♥ Rahmath</title>
+  <meta name="description" content="Bismillah — You are cordially invited to the Housewarming of Unais & Rahmath, Razana & Zahra on 28 November 2026 in Vengad." />
+
+  <!-- Google Fonts: Amiri, Great Vibes, Cormorant Garamond (400-700), Montserrat (300-600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: {
+              950: '#120904',
+              900: '#1a0d06',
+              800: '#241308',
+              700: '#351c0c',
+              600: '#5b3210',
+            },
+            parchment: {
+              50: '#fffdf8',
+              100: '#fdf8ee',
+              200: '#f4e6c8',
+              300: '#e8d2a6',
+            },
+            champagne: {
+              200: '#f6e1ad',
+              300: '#ecd088',
+              400: '#d9b35f',
+              500: '#c59c45',
+              600: '#a67f2e',
+              700: '#7f5e1d',
+            }
+          },
+          fontFamily: {
+            arabic: ['"Amiri"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 & GSAP 3.12.5 + ScrollTrigger via cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --velvet-deep: #120904;
+      --velvet-warm: #241308;
+      --gold: #d9b35f;
+      --gold-bright: #f2d794;
+      --parchment: #fdf8ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--velvet-deep);
+      color: var(--parchment);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      overflow-x: hidden;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(197, 156, 69, 0.14) 0%, rgba(36, 19, 8, 0.72) 42%, #120904 100%),
+        linear-gradient(180deg, #1b0e06 0%, #241308 50%, #120904 100%);
+    }
+
+    /* Candlelight Ambient Breathing Glow */
+    #candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(236, 189, 102, 0.15) 0%, rgba(166, 107, 36, 0.05) 45%, transparent 75%);
+      animation: candleBreath 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes candleBreath {
+      0% { opacity: 0.65; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Fullscreen 3D Canvas */
+    #scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Dynamic Scroll Vignette for Editorial Contrast */
+    #scroll-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, rgba(18, 9, 4, 0.06) 0%, rgba(18, 9, 4, 0.76) 100%);
+      opacity: 0.35;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Ultra-Refined Frosted Velvet-Gold Glass Card */
+    .luxury-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(36, 19, 8, 0.80) 0%, rgba(18, 9, 4, 0.90) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(217, 179, 95, 0.34);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(217, 179, 95, 0.08) inset,
+        inset 0 1px 0 rgba(253, 248, 238, 0.12);
+    }
+
+    /* Delicate Inner Gold Hairline Frame */
+    .luxury-card::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 1.15rem;
+      border: 1px solid rgba(217, 179, 95, 0.16);
+      pointer-events: none;
+    }
+
+    /* Champagne Gold Primary Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f1d48a 0%, #d4ab53 50%, #a9812e 100%);
+      color: #1a0d06;
+      box-shadow:
+        0 10px 28px rgba(217, 179, 95, 0.30),
+        inset 0 1px 0 rgba(255, 252, 242, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(217, 179, 95, 0.42);
+    }
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Outline Gold Luxury Button */
+    .btn-outline-gold {
+      background: rgba(26, 13, 6, 0.68);
+      border: 1px solid rgba(217, 179, 95, 0.46);
+      color: #fdf8ee;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(217, 179, 95, 0.15);
+      border-color: #ecd088;
+      transform: translateY(-2px);
+    }
+    .btn-outline-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* Pulse Ring on Entry Gate */
+    @keyframes royalPulse {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      75% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: royalPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .pulse-ring-delayed {
+      animation: royalPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+    .bob-cue {
+      animation: gentleBob 2.3s ease-in-out infinite;
+    }
+
+    /* 4-Bar Animated Golden Equalizer */
+    @keyframes eqBar1 { 0%, 100% { height: 28%; } 50% { height: 95%; } }
+    @keyframes eqBar2 { 0%, 100% { height: 75%; } 50% { height: 22%; } }
+    @keyframes eqBar3 { 0%, 100% { height: 42%; } 50% { height: 100%; } }
+    @keyframes eqBar4 { 0%, 100% { height: 82%; } 50% { height: 35%; } }
+
+    .eq-bars .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f6e1ad 0%, #c59c45 100%);
+      height: 25%;
+      transition: height 0.25s ease;
+    }
+    .eq-bars.playing .eq-bar:nth-child(1) { animation: eqBar1 0.85s ease-in-out infinite; }
+    .eq-bars.playing .eq-bar:nth-child(2) { animation: eqBar2 0.72s ease-in-out infinite; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation: eqBar3 0.95s ease-in-out infinite; }
+    .eq-bars.playing .eq-bar:nth-child(4) { animation: eqBar4 0.68s ease-in-out infinite; }
+
+    /* Volume Slider Styling */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(217, 179, 95, 0.28);
+      outline: none;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ecd088;
+      border: 1.5px solid #1a0d06;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(217, 179, 95, 0.6);
+    }
+
+    /* Entry Gate & Story States */
+    #entry-gate {
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #entry-gate.hidden-gate {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #story-container {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.95s ease;
+    }
+    #story-container.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Graceful WebGL Fallback */
+    #fallback-card-wrap { display: none; }
+    body.no-webgl #fallback-card-wrap { display: flex; }
+    body.no-webgl #scene-canvas { display: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #120904; }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 179, 95, 0.36); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-400/30 selection:text-parchment-50">
+
+  <!-- Warm Candlelight Ambient Glow -->
+  <div id="candle-glow" aria-hidden="true"></div>
+
+  <!-- Fullscreen Three.js 3D Canvas -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dynamic Scroll Vignette -->
+  <div id="scroll-vignette" aria-hidden="true"></div>
+
+  <!-- Custom Toast Notification (Never uses alert/confirm) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-velvet-900/95 border border-champagne-400/50 text-parchment-100 text-xs sm:text-sm font-medium tracking-wide shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 -translate-y-3 whitespace-nowrap"
+  ></div>
+
+  <!-- =========================================================================
+       FLOATING GLASSMORPHIC MULTI-TRACK MUSIC PLAYER PILL (Bottom-Right)
+       ========================================================================= -->
+  <aside
+    id="bgm-pill"
+    aria-label="Background Music Controls"
+    class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2"
+  >
+    <!-- Expandable Volume Panel -->
+    <div
+      id="bgm-volume-panel"
+      class="hidden items-center gap-2.5 px-4 py-2.5 rounded-full bg-velvet-900/90 border border-champagne-400/35 backdrop-blur-xl shadow-2xl"
+    >
+      <svg class="w-3.5 h-3.5 text-champagne-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+      </svg>
+      <input
+        id="bgm-volume"
+        type="range"
+        min="0"
+        max="100"
+        value="68"
+        aria-label="Music Volume"
+        class="gold-slider w-24 sm:w-28"
+      />
+      <span id="bgm-vol-pct" class="text-[10px] text-champagne-300 font-medium w-7 text-right">68%</span>
+    </div>
+
+    <!-- Main Music Pill -->
+    <div class="flex items-center gap-2 sm:gap-2.5 pl-2.5 pr-3 py-2 rounded-full bg-velvet-900/88 border border-champagne-400/40 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.6)]">
+      <!-- Play / Pause Button -->
+      <button
+        id="bgm-play-btn"
+        type="button"
+        aria-label="Play or Pause Background Music"
+        class="w-9 h-9 rounded-full btn-gold flex items-center justify-center shrink-0 cursor-pointer"
+      >
+        <svg id="bgm-icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg id="bgm-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+
+      <!-- Animated 4-Bar Equalizer + Track Title -->
+      <button
+        id="bgm-track-btn"
+        type="button"
+        title="Click to switch BGM track"
+        class="flex items-center gap-2.5 text-left pr-1 cursor-pointer group"
+      >
+        <div id="bgm-eq" class="eq-bars flex items-end gap-[2.5px] h-4 w-4 shrink-0" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <div class="leading-tight max-w-[125px] sm:max-w-[165px]">
+          <span class="block text-[9px] uppercase tracking-[0.2em] text-champagne-400/90 font-medium">
+            BGM &middot; Switch
+          </span>
+          <span id="bgm-track-title" class="block text-[11px] sm:text-xs text-parchment-100 font-medium truncate group-hover:text-champagne-200 transition-colors">
+            Golden Dawn (Harp &amp; Pad)
+          </span>
+        </div>
+      </button>
+
+      <!-- Next Track Icon -->
+      <button
+        id="bgm-next-btn"
+        type="button"
+        aria-label="Next Music Track"
+        title="Next Track"
+        class="w-7 h-7 rounded-full flex items-center justify-center text-champagne-300 hover:text-parchment-50 hover:bg-champagne-400/15 transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z" />
+        </svg>
+      </button>
+
+      <!-- Volume Expand Toggle -->
+      <button
+        id="bgm-vol-toggle"
+        type="button"
+        aria-label="Adjust Volume"
+        title="Adjust Volume"
+        class="w-7 h-7 rounded-full flex items-center justify-center text-champagne-300 hover:text-parchment-50 hover:bg-champagne-400/15 transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       OPENING GATE OVERLAY (Minimalist Royal Crest + Tactile Seal Button)
+       ========================================================================= -->
+  <div
+    id="entry-gate"
+    role="button"
+    tabindex="0"
+    aria-label="Tap to Open Housewarming Invitation"
+    class="fixed inset-0 z-40 flex flex-col items-center justify-between py-9 sm:py-12 px-6 cursor-pointer select-none"
+  >
+    <!-- Top Royal Crest & Bismillah -->
+    <div class="text-center">
+      <!-- Minimalist Royal Ornamental Crest SVG -->
+      <div class="flex items-center justify-center gap-3 mb-2 text-champagne-400/85">
+        <span class="h-px w-10 bg-gradient-to-r from-transparent to-champagne-400"></span>
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+          <path d="M18 4L21.5 11.5L29 15L21.5 18.5L18 26L14.5 18.5L7 15L14.5 11.5L18 4Z" stroke="#ecd088" stroke-width="1.2" fill="rgba(217,179,95,0.18)"/>
+          <circle cx="18" cy="15" r="2.2" fill="#f6e1ad"/>
+        </svg>
+        <span class="h-px w-10 bg-gradient-to-l from-transparent to-champagne-400"></span>
+      </div>
+      <p class="font-arabic text-2xl sm:text-3xl text-champagne-200 drop-shadow-[0_2px_14px_rgba(217,179,95,0.4)]" dir="rtl">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+      <p class="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.34em] text-parchment-200/80 font-light">
+        You are cordially invited
+      </p>
+    </div>
+
+    <!-- Center Pulse Target Aligned with 3D Wax Seal -->
+    <div class="relative flex items-center justify-center my-auto">
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-champagne-400/75 pulse-ring"></div>
+      <div class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-champagne-200/45 pulse-ring-delayed"></div>
+    </div>
+
+    <!-- Bottom Tactile Open Button & Sound Note -->
+    <div class="text-center pb-10 sm:pb-4">
+      <div class="inline-flex items-center gap-3 px-7 py-3 rounded-full btn-gold font-semibold text-xs sm:text-sm uppercase tracking-[0.22em]">
+        <span>Tap to Open</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </div>
+      <p class="mt-3 font-serif italic text-base text-champagne-200/90">
+        Unais ♥ Rahmath &middot; 28 November 2026
+      </p>
+      <p class="mt-1.5 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-parchment-200/60">
+        <svg class="w-3.5 h-3.5 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        Sound On for Full Experience
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCROLL-DRIVEN LUXURY STORYTELLING (Unlocked After Envelope Opens)
+       ========================================================================= -->
+  <main id="story-container" class="w-full">
+
+    <!-- HERO STAGE (3D Portrait Card Takes Center Stage) -->
+    <section id="hero-stage" class="relative min-h-screen w-full flex flex-col items-center justify-end pb-20 sm:pb-12 px-4">
+      <!-- Graceful 2D WebGL Fallback -->
+      <div id="fallback-card-wrap" class="w-full max-w-sm mx-auto my-auto pt-10 pb-6 justify-center">
+        <canvas id="fallback-card-canvas" class="w-full h-auto rounded-2xl shadow-2xl border border-champagne-400/50"></canvas>
+      </div>
+
+      <a
+        href="#section-blessing"
+        class="inline-flex flex-col items-center gap-2 text-champagne-200/90 hover:text-parchment-50 transition-colors bob-cue"
+      >
+        <span class="text-[10px] uppercase tracking-[0.3em] font-medium px-5 py-2 rounded-full bg-velvet-950/75 border border-champagne-400/35 backdrop-blur-md">
+          Scroll to Celebrate
+        </span>
+        <svg class="w-5 h-5 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 1: HERO BLESSING
+         ======================================================================= -->
+    <section id="section-blessing" class="relative min-h-[88vh] w-full flex items-center justify-center py-20 px-4 sm:px-6">
+      <div class="reveal-block luxury-card w-full max-w-xl rounded-3xl p-8 sm:p-12 text-center">
+        <!-- Corner Ornamental Flourishes -->
+        <svg class="absolute top-4 left-4 w-7 h-7 text-champagne-400/50 pointer-events-none" viewBox="0 0 32 32" fill="none">
+          <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="absolute top-4 right-4 w-7 h-7 text-champagne-400/50 pointer-events-none rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="absolute bottom-4 left-4 w-7 h-7 text-champagne-400/50 pointer-events-none -rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="absolute bottom-4 right-4 w-7 h-7 text-champagne-400/50 pointer-events-none rotate-180" viewBox="0 0 32 32" fill="none">
+          <path d="M2 16V4C2 2.9 2.9 2 4 2H16" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Miniature House Crest -->
+        <div class="flex items-center justify-center gap-3 mb-4 text-champagne-400">
+          <span class="h-px w-12 bg-gradient-to-r from-transparent to-champagne-400"></span>
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L2 12h3v8h5v-5h4v5h5v-8h3L12 3zm0 5.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
+          </svg>
+          <span class="h-px w-12 bg-gradient-to-l from-transparent to-champagne-400"></span>
+        </div>
+
+        <p class="font-arabic text-2xl sm:text-3xl text-champagne-200 mb-3" dir="rtl">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-champagne-400 font-medium mb-5">
+          Assalamu Alaikum Warahmatullahi Wabarakatuh
+        </p>
+
+        <h1 class="font-script text-5xl sm:text-6xl text-parchment-50 leading-tight mb-1">
+          House warming
+        </h1>
+        <p class="font-serif text-xs sm:text-sm uppercase tracking-[0.35em] text-champagne-400 mb-5">
+          — OF —
+        </p>
+
+        <!-- Royal Scalloped-Feel Host Nameplate -->
+        <div class="inline-block px-7 sm:px-9 py-3.5 rounded-2xl bg-gradient-to-r from-champagne-400/10 via-champagne-300/18 to-champagne-400/10 border border-champagne-400/50 mb-3 shadow-inner">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-parchment-50 tracking-wide">
+            Unais <span class="text-champagne-400">♥</span> Rahmath
+          </p>
+        </div>
+
+        <p class="font-serif text-xl sm:text-2xl text-champagne-200 font-medium mb-6">
+          Razana &amp; Zahra
+        </p>
+
+        <p class="text-parchment-200/85 text-xs sm:text-sm leading-7 max-w-md mx-auto font-light">
+          By the boundless mercy and blessings of Almighty Allah, we warmly invite you and your cherished family to grace the housewarming of our new home. Join us in filling these walls with Barakah, heartfelt duas, and joyful memories.
+        </p>
+
+        <div class="mt-7 pt-5 border-t border-champagne-400/20">
+          <p class="font-serif italic text-champagne-200/90 text-base sm:text-lg">
+            “A house is built with walls and beams; a home is built with love, faith, and prayers.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: EVENT DETAILS & MORNING GATHERING SCHEDULE
+         ======================================================================= -->
+    <section id="section-details" class="relative min-h-[88vh] w-full flex items-center justify-center py-20 px-4 sm:px-6">
+      <div class="reveal-block luxury-card w-full max-w-2xl rounded-3xl p-7 sm:p-11 text-center">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-champagne-400 font-medium mb-2">
+          Auspicious Morning
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-50 mb-8">
+          Event Details &amp; Schedule
+        </h2>
+
+        <!-- Luxury 3-Card Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
+          <!-- Date Card -->
+          <div class="rounded-2xl bg-velvet-950/65 border border-champagne-400/28 p-5 flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-champagne-400/12 border border-champagne-400/40 flex items-center justify-center text-champagne-300 mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champagne-400 mb-1">Saturday</p>
+            <p class="font-serif text-xl font-bold text-parchment-50">28 November 2026</p>
+          </div>
+
+          <!-- Time Card -->
+          <div class="rounded-2xl bg-velvet-950/65 border border-champagne-400/28 p-5 flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-champagne-400/12 border border-champagne-400/40 flex items-center justify-center text-champagne-300 mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champagne-400 mb-1">Timing</p>
+            <p class="font-serif text-xl font-bold text-parchment-50">5.00 am to 10.00 am</p>
+          </div>
+
+          <!-- Venue Card -->
+          <div class="rounded-2xl bg-velvet-950/65 border border-champagne-400/28 p-5 flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-champagne-400/12 border border-champagne-400/40 flex items-center justify-center text-champagne-300 mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-champagne-400 mb-1">Venue</p>
+            <p class="font-serif text-xl font-bold text-parchment-50">Vengad</p>
+          </div>
+        </div>
+
+        <!-- Morning Gathering Itinerary -->
+        <div class="rounded-2xl bg-velvet-950/55 border border-champagne-400/22 p-6 text-left">
+          <p class="text-center text-[10px] uppercase tracking-[0.28em] text-champagne-400 font-semibold mb-5">
+            Morning Gathering Itinerary
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <span class="shrink-0 w-24 text-right font-serif text-base sm:text-lg font-bold text-champagne-300">
+                5:00 AM
+              </span>
+              <div class="w-2.5 h-2.5 rounded-full bg-champagne-400 mt-2 shrink-0 shadow-[0_0_10px_rgba(217,179,95,0.8)]"></div>
+              <div>
+                <p class="text-sm font-semibold text-parchment-50">Housewarming Dua &amp; Barakah</p>
+                <p class="text-xs text-parchment-200/70 mt-0.5 font-light">Opening prayers and blessings for our new home</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="shrink-0 w-24 text-right font-serif text-base sm:text-lg font-bold text-champagne-300">
+                6:30 AM
+              </span>
+              <div class="w-2.5 h-2.5 rounded-full bg-champagne-400 mt-2 shrink-0 shadow-[0_0_10px_rgba(217,179,95,0.8)]"></div>
+              <div>
+                <p class="text-sm font-semibold text-parchment-50">Traditional Breakfast &amp; Hospitality</p>
+                <p class="text-xs text-parchment-200/70 mt-0.5 font-light">Warm Malabar breakfast served with love</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="shrink-0 w-24 text-right font-serif text-base sm:text-lg font-bold text-champagne-300">
+                Until 10:00 AM
+              </span>
+              <div class="w-2.5 h-2.5 rounded-full bg-champagne-400 mt-2 shrink-0 shadow-[0_0_10px_rgba(217,179,95,0.8)]"></div>
+              <div>
+                <p class="text-sm font-semibold text-parchment-50">Warm Wishes &amp; Family Gathering</p>
+                <p class="text-xs text-parchment-200/70 mt-0.5 font-light">Cherished moments with loved ones and friends</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: LIVE COUNTDOWN
+         ======================================================================= -->
+    <section id="section-countdown" class="relative min-h-[65vh] w-full flex items-center justify-center py-16 px-4 sm:px-6">
+      <div class="reveal-block luxury-card w-full max-w-xl rounded-3xl p-8 sm:p-11 text-center">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-champagne-400 font-medium mb-2">
+          Counting Down The Moments
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-50 mb-7">
+          Until We Welcome You
+        </h2>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="rounded-2xl bg-velvet-950/75 border border-champagne-400/40 py-4 px-2 shadow-inner">
+            <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-bold text-champagne-200">00</span>
+            <span class="mt-1 block text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-parchment-200/70">Days</span>
+          </div>
+          <div class="rounded-2xl bg-velvet-950/75 border border-champagne-400/40 py-4 px-2 shadow-inner">
+            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-champagne-200">00</span>
+            <span class="mt-1 block text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-parchment-200/70">Hours</span>
+          </div>
+          <div class="rounded-2xl bg-velvet-950/75 border border-champagne-400/40 py-4 px-2 shadow-inner">
+            <span id="cd-mins" class="block font-serif text-3xl sm:text-5xl font-bold text-champagne-200">00</span>
+            <span class="mt-1 block text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-parchment-200/70">Minutes</span>
+          </div>
+          <div class="rounded-2xl bg-velvet-950/75 border border-champagne-400/40 py-4 px-2 shadow-inner">
+            <span id="cd-secs" class="block font-serif text-3xl sm:text-5xl font-bold text-champagne-200">00</span>
+            <span class="mt-1 block text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-parchment-200/70">Seconds</span>
+          </div>
+        </div>
+
+        <p id="countdown-done" class="hidden font-serif italic text-xl sm:text-2xl text-champagne-200 py-4">
+          Masha Allah — The Housewarming Celebration Has Begun!
+        </p>
+
+        <p class="mt-6 text-xs text-parchment-200/65 tracking-wide">
+          28 November 2026 &bull; 5.00 am IST &bull; Vengad
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: VENUE & ACTION HUB (Maps, WhatsApp RSVP, Calendar, Share)
+         ======================================================================= -->
+    <section id="section-actions" class="relative min-h-[88vh] w-full flex items-center justify-center py-20 px-4 sm:px-6">
+      <div class="reveal-block luxury-card w-full max-w-lg rounded-3xl p-7 sm:p-11 text-center">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-champagne-400 font-medium mb-2">
+          Venue &amp; RSVP
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment-50 mb-2">
+          Join Us in Vengad
+        </h2>
+        <p class="text-xs sm:text-sm text-parchment-200/75 mb-7 font-light">
+          Confirm your presence so we can welcome you warmly, In sha Allah.
+        </p>
+
+        <!-- Venue Mini Banner -->
+        <div class="rounded-2xl bg-velvet-950/65 border border-champagne-400/28 p-4 mb-6 flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-300 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-serif text-lg font-bold text-parchment-50 leading-tight">Vengad, Kerala</p>
+              <p class="text-[11px] text-parchment-200/65">28 Nov 2026 &middot; 5.00 am – 10.00 am</p>
+            </div>
+          </div>
+          <a
+            id="btn-maps"
+            href="https://maps.google.com/?q=Vengad,Kerala"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-gold px-4 py-2 rounded-full text-xs font-medium shrink-0"
+          >
+            Directions
+          </a>
+        </div>
+
+        <!-- WhatsApp RSVP Form -->
+        <form id="rsvp-form" class="space-y-3.5 text-left mb-6">
+          <div>
+            <label for="guest-name" class="block text-[10px] uppercase tracking-[0.22em] text-champagne-300 mb-1.5">
+              Your Name
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              placeholder="e.g., Muhammed & Family"
+              autocomplete="name"
+              class="w-full px-4 py-3 rounded-xl bg-velvet-950/80 border border-champagne-400/35 text-parchment-50 placeholder-parchment-200/35 focus:outline-none focus:border-champagne-300 transition-colors text-sm"
+            />
+          </div>
+          <div>
+            <label for="guest-count" class="block text-[10px] uppercase tracking-[0.22em] text-champagne-300 mb-1.5">
+              Guests Attending
+            </label>
+            <select
+              id="guest-count"
+              class="w-full px-4 py-3 rounded-xl bg-velvet-950/90 border border-champagne-400/35 text-parchment-50 focus:outline-none focus:border-champagne-300 transition-colors text-sm cursor-pointer"
+            >
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="5+ Guests (Family)">5+ Guests (Family)</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-gold w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 cursor-pointer mt-2"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.34L2 22l4.8-1.5A10 10 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.77 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z" />
+            </svg>
+            RSVP on WhatsApp
+          </button>
+        </form>
+
+        <!-- Secondary Utility Buttons -->
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <button
+            id="btn-calendar"
+            type="button"
+            class="btn-outline-gold py-3 px-4 rounded-full text-xs font-medium flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            Add Calendar
+          </button>
+
+          <button
+            id="btn-share"
+            type="button"
+            class="btn-outline-gold py-3 px-4 rounded-full text-xs font-medium flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Share Invite
+          </button>
+        </div>
+
+        <button
+          id="btn-replay"
+          type="button"
+          class="btn-outline-gold w-full py-3 px-5 rounded-full text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Replay 3D Envelope
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         FOOTER
+         ======================================================================= -->
+    <footer class="relative w-full pt-14 pb-24 sm:pb-16 px-6 text-center border-t border-champagne-400/18 bg-velvet-950/80 backdrop-blur-md">
+      <p class="font-arabic text-3xl sm:text-4xl text-champagne-200 mb-3" dir="rtl">
+        إِنْ شَاءَ اللَّهُ
+      </p>
+      <p class="font-serif italic text-lg sm:text-xl text-parchment-100">
+        With love &amp; prayers, Unais, Rahmath, Razana &amp; Zahra.
+      </p>
+      <p class="text-[11px] uppercase tracking-[0.24em] text-parchment-200/50 mt-2">
+        28 November 2026 &bull; 5.00 am to 10.00 am &bull; Vengad
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       OWNER CONFIGURATION CONSTANTS
+       ========================================================================= */
+    const WHATSAPP_NUMBER = ""; // e.g. "919876543210"
+    const MAPS_URL = "https://maps.google.com/?q=Vengad,Kerala";
+    const CUSTOM_BGM_URL = ""; // Optional: put "bgm.mp3" or direct MP3 URL to override built-in BGM
+
+    (function () {
+      'use strict';
+
+      const EVENT_TIMESTAMP = new Date("2026-11-28T05:00:00+05:30").getTime();
+
+      const $ = (id) => document.getElementById(id);
+      const canvasEl = $('scene-canvas');
+      const vignetteEl = $('scroll-vignette');
+      const entryGate = $('entry-gate');
+      const storyContainer = $('story-container');
+      const toastEl = $('toast');
+
+      // Apply Maps URL config
+      $('btn-maps').href = MAPS_URL;
+
+      // Global App State
+      let isOpened = false;
+      let scrollProgress = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      let renderer = null;
+      let scene, camera, clock;
+      let envGroup, flapGroup, sealGroup, cardMesh, keyGroup;
+      let dustPoints, petalMeshes = [], burstPoints = null, burstVelocities = [], burstLife = 0;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let toastTimer = null;
+
+      /* =======================================================================
+         TOAST NOTIFICATION
+         ======================================================================= */
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* =======================================================================
+         LUSH MULTI-TRACK WEB AUDIO API BGM ENGINE + OPTIONAL CUSTOM MP3
+         ======================================================================= */
+      class LuxuryBGMEngine {
+        constructor() {
+          this.tracks = [
+            { id: 'dawn', title: 'Golden Dawn (Harp & Pad)', bpm: 64 },
+            { id: 'blessings', title: 'Blessings (Oud & Chimes)', bpm: 72 },
+            { id: 'strings', title: 'Royal Strings (Piano & Strings)', bpm: 56 }
+          ];
+          this.currentTrackIndex = 0;
+          this.isPlaying = false;
+          this.wasPlayingBeforeHide = false;
+          this.volume = 0.68;
+
+          this.ctx = null;
+          this.masterGain = null;
+          this.fxSend = null;
+          this.stepTimer = null;
+          this.step = 0;
+
+          // Optional Custom MP3 Audio element
+          this.customAudio = null;
+          if (CUSTOM_BGM_URL && CUSTOM_BGM_URL.trim() !== '') {
+            this.customAudio = new Audio(CUSTOM_BGM_URL.trim());
+            this.customAudio.loop = true;
+            this.customAudio.volume = this.volume;
+            $('bgm-track-title').textContent = 'Custom BGM';
+          }
+        }
+
+        ensureContext() {
+          if (this.ctx) {
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            return;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          this.ctx = new AudioCtx();
+
+          // Warm Master Chain: Compressor -> Lowpass -> MasterGain -> Destination
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -16;
+          this.compressor.knee.value = 18;
+          this.compressor.ratio.value = 4;
+
+          this.warmFilter = this.ctx.createBiquadFilter();
+          this.warmFilter.type = 'lowpass';
+          this.warmFilter.frequency.value = 3400;
+          this.warmFilter.Q.value = 0.6;
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.volume * 0.55, this.ctx.currentTime);
+
+          // Lush Stereo-Feel Feedback Delay / Reverb Bus
+          const delayL = this.ctx.createDelay(1.0);
+          const delayR = this.ctx.createDelay(1.0);
+          delayL.delayTime.value = 0.36;
+          delayR.delayTime.value = 0.52;
+
+          const fbL = this.ctx.createGain();
+          const fbR = this.ctx.createGain();
+          fbL.gain.value = 0.34;
+          fbR.gain.value = 0.30;
+
+          const dampFilter = this.ctx.createBiquadFilter();
+          dampFilter.type = 'lowpass';
+          dampFilter.frequency.value = 1800;
+
+          const wetGain = this.ctx.createGain();
+          wetGain.gain.value = 0.42;
+
+          this.fxSend = this.ctx.createGain();
+          this.fxSend.gain.value = 1.0;
+
+          // Wire Reverb/Delay loop
+          this.fxSend.connect(delayL);
+          this.fxSend.connect(delayR);
+          delayL.connect(fbL);
+          fbL.connect(dampFilter);
+          delayR.connect(fbR);
+          fbR.connect(dampFilter);
+          dampFilter.connect(delayR);
+          dampFilter.connect(delayL);
+          delayL.connect(wetGain);
+          delayR.connect(wetGain);
+          wetGain.connect(this.warmFilter);
+
+          // Main bus
+          this.warmFilter.connect(this.compressor);
+          this.compressor.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        }
+
+        // Celebratory Harp Glissando on Envelope Tap
+        playCelebratoryGlissando() {
+          if (this.customAudio) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          // Shimmering Fmaj9 harp glissando
+          const notes = [349.23, 440.0, 523.25, 659.25, 698.46, 783.99, 880.0, 1046.5, 1318.51];
+          notes.forEach((freq, i) => {
+            this.triggerPluck(freq, now + i * 0.075, 2.2, 0.16, 'triangle');
+          });
+        }
+
+        triggerPluck(freq, startTime, duration, peakGain, wave = 'triangle') {
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const sub = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, startTime);
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(freq * 2, startTime);
+
+          const subGain = this.ctx.createGain();
+          subGain.gain.setValueAtTime(0.18, startTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(4200, freq * 5), startTime);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(400, freq * 1.4), startTime + duration);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(filter);
+          sub.connect(subGain);
+          subGain.connect(filter);
+          filter.connect(gain);
+
+          gain.connect(this.warmFilter);
+          gain.connect(this.fxSend);
+
+          osc.start(startTime);
+          sub.start(startTime);
+          osc.stop(startTime + duration + 0.05);
+          sub.stop(startTime + duration + 0.05);
+        }
+
+        triggerPad(freqs, startTime, duration, peakGain) {
+          if (!this.ctx) return;
+          freqs.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+            // Subtle warm chorus detune
+            osc.detune.setValueAtTime((idx - 1.5) * 4.5, startTime);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peakGain, startTime + duration * 0.35);
+            gain.gain.linearRampToValueAtTime(peakGain * 0.72, startTime + duration * 0.75);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(this.warmFilter);
+            gain.connect(this.fxSend);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.06);
+          });
+        }
+
+        scheduleStep() {
+          if (!this.isPlaying || !this.ctx) return;
+          const track = this.tracks[this.currentTrackIndex];
+          const now = this.ctx.currentTime + 0.04;
+          const s = this.step;
+
+          if (track.id === 'dawn') {
+            // TRACK 1: Golden Dawn (Harp & Pad) — Fmaj9 -> Dm9 -> Bbmaj9 -> C6/9
+            const chords = [
+              { pad: [174.61, 220.0, 261.63, 329.63], arp: [349.23, 440.0, 523.25, 659.25, 783.99, 659.25, 523.25, 440.0] },
+              { pad: [146.83, 220.0, 261.63, 329.63], arp: [293.66, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 349.23] },
+              { pad: [116.54, 174.61, 220.0, 261.63], arp: [233.08, 349.23, 440.0, 523.25, 587.33, 523.25, 440.0, 349.23] },
+              { pad: [130.81, 196.0, 220.0, 293.66], arp: [261.63, 392.0, 440.0, 587.33, 659.25, 587.33, 440.0, 392.0] }
+            ];
+            const bar = Math.floor(s / 8) % chords.length;
+            const beat = s % 8;
+            const c = chords[bar];
+            if (beat === 0) {
+              this.triggerPad(c.pad, now, 4.4, 0.045);
+            }
+            this.triggerPluck(c.arp[beat], now, 2.1, 0.105, 'triangle');
+            if (beat === 4) {
+              // Delicate celesta shimmer octave
+              this.triggerPluck(c.arp[beat] * 2, now + 0.05, 1.8, 0.04, 'sine');
+            }
+          } else if (track.id === 'blessings') {
+            // TRACK 2: Blessings (Oud & Chimes) — Warm D Hijaz / Malabar Modal Motif
+            const drone = [73.42, 146.83, 220.0]; // D2, D3, A3
+            const motif = [
+              293.66, 311.13, 369.99, 440.0, 369.99, 311.13, 293.66, 0,
+              440.0, 466.16, 587.33, 466.16, 440.0, 369.99, 311.13, 293.66
+            ];
+            const idx = s % motif.length;
+            if (idx === 0 || idx === 8) {
+              this.triggerPad(drone, now, 4.2, 0.048);
+            }
+            const note = motif[idx];
+            if (note > 0) {
+              // Warm plucked oud voice
+              this.triggerPluck(note, now, 1.45, 0.13, 'sawtooth');
+            }
+            if (idx % 4 === 2) {
+              // Soft golden wind chimes
+              const chimes = [1174.66, 1318.51, 1479.98, 1760.0];
+              const ch = chimes[(s >> 2) % chimes.length];
+              this.triggerPluck(ch, now + 0.12, 2.4, 0.032, 'sine');
+            }
+          } else {
+            // TRACK 3: Royal Strings (Piano & Strings) — Slow Emotional Felt Piano & Swells
+            const progression = [
+              { bass: 130.81, chord: [261.63, 329.63, 392.0, 493.88], melody: [659.25, 587.33, 523.25, 392.0] },
+              { bass: 110.0, chord: [220.0, 261.63, 329.63, 392.0], melody: [523.25, 493.88, 440.0, 329.63] },
+              { bass: 87.31, chord: [174.61, 220.0, 261.63, 329.63], melody: [440.0, 523.25, 587.33, 523.25] },
+              { bass: 98.0, chord: [196.0, 246.94, 293.66, 392.0], melody: [493.88, 440.0, 392.0, 293.66] }
+            ];
+            const bar = Math.floor(s / 4) % progression.length;
+            const beat = s % 4;
+            const p = progression[bar];
+
+            if (beat === 0) {
+              // Lush cinematic string swell
+              this.triggerPad(p.chord, now, 4.8, 0.052);
+              // Warm felt piano bass + rolled chord
+              this.triggerPluck(p.bass, now, 3.6, 0.12, 'sine');
+              p.chord.forEach((f, i) => {
+                this.triggerPluck(f, now + i * 0.055, 3.2, 0.068, 'triangle');
+              });
+            }
+            this.triggerPluck(p.melody[beat], now, 2.5, 0.088, 'sine');
+          }
+
+          this.step++;
+          const stepMs = track.id === 'strings' ? 1050 : (track.id === 'blessings' ? 430 : 510);
+          this.stepTimer = setTimeout(() => this.scheduleStep(), stepMs);
+        }
+
+        play() {
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.updateUI();
+
+          if (this.customAudio) {
+            this.customAudio.volume = this.volume;
+            this.customAudio.play().catch(() => {});
+            return;
+          }
+
+          this.ensureContext();
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.masterGain.gain.setTargetAtTime(this.volume * 0.55, this.ctx.currentTime, 0.25);
+          }
+          clearTimeout(this.stepTimer);
+          this.scheduleStep();
+        }
+
+        pause() {
+          if (!this.isPlaying) return;
+          this.isPlaying = false;
+          this.updateUI();
+
+          if (this.customAudio) {
+            this.customAudio.pause();
+            return;
+          }
+
+          clearTimeout(this.stepTimer);
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.18);
+          }
+        }
+
+        toggle() {
+          if (this.isPlaying) this.pause();
+          else this.play();
+        }
+
+        nextTrack() {
+          if (this.customAudio) {
+            showToast('Playing your Custom BGM');
+            return;
+          }
+          this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length;
+          this.step = 0;
+          this.updateUI();
+          showToast(`Track: ${this.tracks[this.currentTrackIndex].title}`);
+          if (this.isPlaying) {
+            clearTimeout(this.stepTimer);
+            this.scheduleStep();
+          } else {
+            this.play();
+          }
+        }
+
+        setVolume(v) {
+          this.volume = Math.max(0, Math.min(1, v));
+          if (this.customAudio) {
+            this.customAudio.volume = this.volume;
+          } else if (this.masterGain && this.ctx && this.isPlaying) {
+            this.masterGain.gain.setTargetAtTime(this.volume * 0.55, this.ctx.currentTime, 0.08);
+          }
+        }
+
+        updateUI() {
+          $('bgm-icon-play').classList.toggle('hidden', this.isPlaying);
+          $('bgm-icon-pause').classList.toggle('hidden', !this.isPlaying);
+          $('bgm-eq').classList.toggle('playing', this.isPlaying);
+          if (!this.customAudio) {
+            $('bgm-track-title').textContent = this.tracks[this.currentTrackIndex].title;
+          }
+        }
+      }
+
+      const bgm = new LuxuryBGMEngine();
+
+      // Music Player UI Controls
+      $('bgm-play-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgm.toggle();
+      });
+      $('bgm-track-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgm.nextTrack();
+      });
+      $('bgm-next-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        bgm.nextTrack();
+      });
+      $('bgm-vol-toggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const panel = $('bgm-volume-panel');
+        panel.classList.toggle('hidden');
+        panel.classList.toggle('flex');
+      });
+      $('bgm-volume').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        $('bgm-vol-pct').textContent = `${val}%`;
+        bgm.setVolume(val / 100);
+      });
+
+      // Pause cleanly when tab/app goes to background
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          bgm.wasPlayingBeforeHide = bgm.isPlaying;
+          if (bgm.isPlaying) bgm.pause();
+        } else if (bgm.wasPlayingBeforeHide) {
+          bgm.play();
+        }
+      });
+
+      /* =======================================================================
+         PROCEDURAL TEXTURES FOR 3D LUXURY MATERIALS
+         ======================================================================= */
+
+      // 1. Cotton-Paper Bump & Grain Texture
+      function createCottonPaperBump() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 6500; i++) {
+          const x = Math.random() * 256;
+          const y = Math.random() * 256;
+          const v = 112 + Math.floor(Math.random() * 34);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(x, y, Math.random() * 2.2, Math.random() * 1.6);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 3);
+        return tex;
+      }
+
+      // 2. Antique Gold Filigree Inner Envelope Liner Texture
+      function createFiligreeLinerTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        // Deep antique champagne-bronze base
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#5a3d16');
+        grad.addColorStop(0.5, '#7a5620');
+        grad.addColorStop(1, '#4b3110');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Repeating Islamic/Botanical Gold Geometric Lattice
+        ctx.strokeStyle = 'rgba(244, 214, 138, 0.58)';
+        ctx.lineWidth = 1.6;
+        const step = 64;
+        for (let y = -step; y <= 512 + step; y += step) {
+          for (let x = -step; x <= 512 + step; x += step) {
+            ctx.save();
+            ctx.translate(x, y);
+            // Outer diamond
+            ctx.beginPath();
+            ctx.moveTo(0, -step / 2);
+            ctx.lineTo(step / 2, 0);
+            ctx.lineTo(0, step / 2);
+            ctx.lineTo(-step / 2, 0);
+            ctx.closePath();
+            ctx.stroke();
+            // Inner 4-petal rosette
+            for (let a = 0; a < 4; a++) {
+              ctx.rotate(Math.PI / 2);
+              ctx.beginPath();
+              ctx.ellipse(step * 0.17, 0, step * 0.15, step * 0.06, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(0, 0, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#f4d68a';
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1.4, 1.6);
+        return tex;
+      }
+
+      // 3. Soft Radial Bokeh Glow Sprite Texture for Particles
+      function createBokehSpriteTexture() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+        g.addColorStop(0, 'rgba(255, 248, 224, 1)');
+        g.addColorStop(0.35, 'rgba(240, 205, 122, 0.75)');
+        g.addColorStop(0.7, 'rgba(217, 179, 95, 0.22)');
+        g.addColorStop(1, 'rgba(217, 179, 95, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
+      }
+
+      /* =======================================================================
+         HIGH-RES PORTRAIT INVITATION CARD (1200 x 1680)
+         Cream, Antique Gold & Espresso Floral Card with 4-Corner Blossoms
+         ======================================================================= */
+      function drawWatercolorFloralCorner(ctx, cx, cy, scale, flipX, flipY) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(flipX ? -scale : scale, flipY ? -scale : scale);
+
+        // Olive-green & antique gold watercolor leaves
+        const leaves = [
+          { x: 46, y: 26, a: -0.35, len: 68, w: 18, c: '#7d7f4b' },
+          { x: 96, y: 52, a: -0.62, len: 60, w: 15, c: '#b3954e' },
+          { x: 28, y: 84, a: 0.24, len: 64, w: 16, c: '#6e7242' },
+          { x: 68, y: 122, a: -0.12, len: 56, w: 14, c: '#c5a45c' },
+          { x: 22, y: 148, a: 0.52, len: 52, w: 13, c: '#8a8650' },
+          { x: 132, y: 24, a: -0.88, len: 52, w: 13, c: '#c8ab65' },
+          { x: 156, y: 58, a: -0.45, len: 42, w: 11, c: '#7d7f4b' }
+        ];
+
+        leaves.forEach((l) => {
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(l.a);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(l.len * 0.48, -l.w, l.len, 0);
+          ctx.quadraticCurveTo(l.len * 0.48, l.w, 0, 0);
+          ctx.fillStyle = l.c;
+          ctx.globalAlpha = 0.72;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(3, 0);
+          ctx.lineTo(l.len * 0.86, 0);
+          ctx.strokeStyle = '#fbf4e2';
+          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = 0.55;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Layered cream watercolor blossoms with golden centers
+        const blossoms = [
+          { x: 42, y: 42, r: 28 },
+          { x: 90, y: 86, r: 22 },
+          { x: 32, y: 112, r: 19 },
+          { x: 120, y: 40, r: 15 }
+        ];
+
+        blossoms.forEach((b) => {
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          for (let i = 0; i < 6; i++) {
+            ctx.save();
+            ctx.rotate((i * Math.PI) / 3);
+            ctx.beginPath();
+            ctx.ellipse(b.r * 0.58, 0, b.r * 0.54, b.r * 0.36, 0, 0, Math.PI * 2);
+            const pg = ctx.createRadialGradient(b.r * 0.4, 0, 2, b.r * 0.58, 0, b.r * 0.56);
+            pg.addColorStop(0, '#fffdf7');
+            pg.addColorStop(1, '#f3e1ba');
+            ctx.fillStyle = pg;
+            ctx.globalAlpha = 0.94;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(197, 156, 69, 0.55)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = '#c59c45';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(-b.r * 0.06, -b.r * 0.06, b.r * 0.1, 0, Math.PI * 2);
+          ctx.fillStyle = '#fff8e2';
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function drawHeartShape(ctx, x, y, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.38);
+        ctx.bezierCurveTo(-size, -size * 0.35, -size * 0.65, -size * 1.15, 0, -size * 0.45);
+        ctx.bezierCurveTo(size * 0.65, -size * 1.15, size, -size * 0.35, 0, size * 0.38);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCardHouseEmblem(ctx, cx, cy) {
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Golden olive sprigs flanking house
+        [-1, 1].forEach((dir) => {
+          ctx.save();
+          ctx.scale(dir, 1);
+          ctx.strokeStyle = '#b68e3d';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(92, 56);
+          ctx.quadraticCurveTo(145, 42, 186, -12);
+          ctx.stroke();
+
+          const leaves = [
+            { x: 112, y: 46, a: -0.75 },
+            { x: 134, y: 31, a: -0.88 },
+            { x: 154, y: 14, a: -1.0 },
+            { x: 172, y: -4, a: -1.12 },
+            { x: 126, y: 50, a: 0.15 },
+            { x: 152, y: 36, a: -0.1 }
+          ];
+          leaves.forEach((lf) => {
+            ctx.save();
+            ctx.translate(lf.x, lf.y);
+            ctx.rotate(lf.a);
+            ctx.beginPath();
+            ctx.ellipse(15, 0, 17, 6.5, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#c59c45';
+            ctx.globalAlpha = 0.86;
+            ctx.fill();
+            ctx.restore();
+          });
+          ctx.restore();
+        });
+
+        // Chimney
+        ctx.fillStyle = '#5b3210';
+        ctx.fillRect(-62, -74, 20, 44);
+
+        // Main House Body
+        ctx.beginPath();
+        ctx.moveTo(-72, -10);
+        ctx.lineTo(0, -78);
+        ctx.lineTo(72, -10);
+        ctx.lineTo(72, 68);
+        ctx.lineTo(-72, 68);
+        ctx.closePath();
+        ctx.fillStyle = '#5b3210';
+        ctx.fill();
+
+        // Pitched Roof
+        ctx.beginPath();
+        ctx.moveTo(-94, -2);
+        ctx.lineTo(0, -90);
+        ctx.lineTo(94, -2);
+        ctx.lineTo(79, 11);
+        ctx.lineTo(0, -64);
+        ctx.lineTo(-79, 11);
+        ctx.closePath();
+        ctx.fillStyle = '#472409';
+        ctx.fill();
+
+        // 4-Pane Window
+        ctx.fillStyle = '#fdf8ee';
+        ctx.fillRect(-19, -28, 15, 15);
+        ctx.fillRect(4, -28, 15, 15);
+        ctx.fillRect(-19, -8, 15, 15);
+        ctx.fillRect(4, -8, 15, 15);
+
+        // Arched Door
+        ctx.beginPath();
+        ctx.arc(0, 39, 20, Math.PI, 0, false);
+        ctx.lineTo(20, 68);
+        ctx.lineTo(-20, 68);
+        ctx.closePath();
+        ctx.fillStyle = '#fdf8ee';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawScallopedNameplate(ctx, cx, cy, w, h) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const hw = w / 2;
+        const hh = h / 2;
+        const notch = 24;
+
+        ctx.beginPath();
+        ctx.moveTo(-hw + notch, -hh);
+        ctx.lineTo(hw - notch, -hh);
+        ctx.quadraticCurveTo(hw - notch, -hh + notch, hw, 0);
+        ctx.quadraticCurveTo(hw - notch, hh - notch, hw - notch, hh);
+        ctx.lineTo(-hw + notch, hh);
+        ctx.quadraticCurveTo(-hw + notch, hh - notch, -hw, 0);
+        ctx.quadraticCurveTo(-hw + notch, -hh + notch, -hw + notch, -hh);
+        ctx.closePath();
+
+        const fillGrad = ctx.createLinearGradient(-hw, -hh, hw, hh);
+        fillGrad.addColorStop(0, 'rgba(244, 230, 200, 0.72)');
+        fillGrad.addColorStop(0.5, 'rgba(255, 250, 236, 0.85)');
+        fillGrad.addColorStop(1, 'rgba(235, 212, 162, 0.72)');
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = '#c59c45';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+
+        // Inner fine gold trim
+        ctx.scale(0.975, 0.88);
+        ctx.strokeStyle = 'rgba(176, 138, 60, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderPortraitCard(targetCanvas) {
+        const W = 1200;
+        const H = 1680;
+        targetCanvas.width = W;
+        targetCanvas.height = H;
+        const ctx = targetCanvas.getContext('2d');
+
+        // 1. Warm Cream Parchment Gradient
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#fffdf7');
+        bg.addColorStop(0.48, '#f9f0dc');
+        bg.addColorStop(1, '#ecdab2');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Subtle Cotton Paper Grain
+        for (let i = 0; i < 6500; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(138, 105, 38, 0.028)' : 'rgba(255, 255, 255, 0.06)';
+          ctx.fillRect(Math.random() * W, Math.random() * H, 2.2, 2.2);
+        }
+
+        // 3. Double Gold Filigree Border
+        ctx.strokeStyle = '#c59c45';
+        ctx.lineWidth = 4.5;
+        ctx.strokeRect(34, 34, W - 68, H - 68);
+        ctx.strokeStyle = 'rgba(176, 138, 60, 0.58)';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(52, 52, W - 104, H - 104);
+
+        // 4. Four-Corner Watercolor Blossoms & Olive/Gold Leaves
+        drawWatercolorFloralCorner(ctx, 38, 38, 1.25, false, false);
+        drawWatercolorFloralCorner(ctx, W - 38, 38, 1.12, true, false);
+        drawWatercolorFloralCorner(ctx, 38, H - 38, 1.22, false, true);
+        drawWatercolorFloralCorner(ctx, W - 38, H - 38, 1.28, true, true);
+
+        // 5. Arabic Bismillah
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#4a260a';
+        ctx.font = '700 62px "Amiri", serif';
+        ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', W / 2, 185);
+
+        // 6. House Icon + Olive Sprigs + Small Heart
+        drawCardHouseEmblem(ctx, W / 2, 380);
+        drawHeartShape(ctx, W / 2, 488, 15, '#5b3210');
+
+        // 7. Script Title: "House warming"
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '400 156px "Great Vibes", cursive';
+        ctx.fillText('House warming', W / 2, 610);
+
+        // 8. "— OF —"
+        ctx.strokeStyle = '#bc9440';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(310, 704);
+        ctx.lineTo(525, 704);
+        ctx.moveTo(675, 704);
+        ctx.lineTo(890, 704);
+        ctx.stroke();
+
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '700 40px "Cormorant Garamond", serif';
+        ctx.fillText('OF', W / 2, 704);
+
+        // 9. Ornate Scalloped Nameplate Banner: "Unais ♥ Rahmath"
+        drawScallopedNameplate(ctx, W / 2, 834, 920, 138);
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '700 88px "Cormorant Garamond", serif';
+        ctx.fillText('Unais ♥ Rahmath', W / 2, 836);
+
+        // 10. Family Names: "Razana & Zahra"
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '600 58px "Cormorant Garamond", serif';
+        ctx.fillText('Razana & Zahra', W / 2, 968);
+
+        // 11. Three Neat Columns with Crisp Drawn Icons
+        const colY = 1112;
+        const cols = [260, 600, 940];
+
+        // Vertical Gold Dividers
+        ctx.strokeStyle = 'rgba(176, 138, 60, 0.7)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(432, 1062);
+        ctx.lineTo(432, 1280);
+        ctx.moveTo(768, 1062);
+        ctx.lineTo(768, 1280);
+        ctx.stroke();
+
+        // Calendar Icon
+        ctx.strokeStyle = '#5b3210';
+        ctx.lineWidth = 3.6;
+        ctx.strokeRect(cols[0] - 24, colY - 42, 48, 42);
+        ctx.beginPath();
+        ctx.moveTo(cols[0] - 24, colY - 28);
+        ctx.lineTo(cols[0] + 24, colY - 28);
+        ctx.moveTo(cols[0] - 12, colY - 50);
+        ctx.lineTo(cols[0] - 12, colY - 38);
+        ctx.moveTo(cols[0] + 12, colY - 50);
+        ctx.lineTo(cols[0] + 12, colY - 38);
+        ctx.stroke();
+
+        // Clock Icon
+        ctx.beginPath();
+        ctx.arc(cols[1], colY - 20, 24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cols[1], colY - 20);
+        ctx.lineTo(cols[1], colY - 34);
+        ctx.moveTo(cols[1], colY - 20);
+        ctx.lineTo(cols[1] + 12, colY - 14);
+        ctx.stroke();
+
+        // Location Pin Icon
+        ctx.fillStyle = '#5b3210';
+        ctx.beginPath();
+        ctx.arc(cols[2], colY - 28, 17, Math.PI, 0, false);
+        ctx.lineTo(cols[2], colY + 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cols[2], colY - 28, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#f9f0dc';
+        ctx.fill();
+
+        // Column Text
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '700 40px "Cormorant Garamond", serif';
+        ctx.fillText('28 November', cols[0], colY + 54);
+        ctx.fillText('2026', cols[0], colY + 102);
+
+        ctx.fillText('5.00 am to', cols[1], colY + 54);
+        ctx.fillText('10.00 am', cols[1], colY + 102);
+
+        ctx.font = '700 46px "Cormorant Garamond", serif';
+        ctx.fillText('Vengad', cols[2], colY + 74);
+
+        // 12. Heart Divider
+        ctx.strokeStyle = 'rgba(176, 138, 60, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(300, 1348);
+        ctx.lineTo(560, 1348);
+        ctx.moveTo(640, 1348);
+        ctx.lineTo(900, 1348);
+        ctx.stroke();
+        drawHeartShape(ctx, W / 2, 1350, 14, '#5b3210');
+
+        // 13. Closing Arabic: إِنْ شَاءَ اللَّهُ
+        ctx.fillStyle = '#5b3210';
+        ctx.font = '700 76px "Amiri", serif';
+        ctx.fillText('إِنْ شَاءَ اللَّهُ', W / 2, 1465);
+
+        // 14. Bottom Botanical Flourish
+        drawHeartShape(ctx, W / 2, 1554, 11, '#5b3210');
+        [-1, 1].forEach((dir) => {
+          ctx.save();
+          ctx.translate(W / 2, 1558);
+          ctx.scale(dir, 1);
+          ctx.strokeStyle = '#b68e3d';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(24, 0);
+          ctx.quadraticCurveTo(75, -14, 130, 4);
+          ctx.stroke();
+          [48, 82, 112].forEach((lx, i) => {
+            ctx.save();
+            ctx.translate(lx, -3 + i * 2);
+            ctx.rotate(-0.45 + i * 0.15);
+            ctx.beginPath();
+            ctx.ellipse(10, 0, 11, 4.5, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#c59c45';
+            ctx.fill();
+            ctx.restore();
+          });
+          ctx.restore();
+        });
+
+        return targetCanvas;
+      }
+
+      /* =======================================================================
+         3D LUXURY THREE.JS SCENE
+         ======================================================================= */
+      function initThreeScene() {
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvasEl,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          renderer = null;
+        }
+
+        if (!renderer) {
+          document.body.classList.add('no-webgl');
+          renderPortraitCard($('fallback-card-canvas'));
+          return;
+        }
+
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x120904, 0.028);
+
+        camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 80);
+
+        // Warm Candlelight + Luxury Metallic Rim Lighting
+        scene.add(new THREE.AmbientLight(0xffe9c8, 0.72));
+
+        const keyLight = new THREE.DirectionalLight(0xfff4dd, 1.25);
+        keyLight.position.set(4, 6, 8);
+        scene.add(keyLight);
+
+        const goldRim = new THREE.PointLight(0xe5bd67, 1.9, 28);
+        goldRim.position.set(-4.5, 2.8, 5.5);
+        scene.add(goldRim);
+
+        const warmBottom = new THREE.PointLight(0xffbe6b, 1.0, 22);
+        warmBottom.position.set(4.5, -3.5, 4.5);
+        scene.add(warmBottom);
+
+        // Procedural Textures
+        const paperBump = createCottonPaperBump();
+        const linerTex = createFiligreeLinerTexture();
+        const bokehSprite = createBokehSpriteTexture();
+
+        // Materials
+        const paperOuterMat = new THREE.MeshStandardMaterial({
+          color: 0xf4e6c8,
+          roughness: 0.86,
+          metalness: 0.04,
+          bumpMap: paperBump,
+          bumpScale: 0.018,
+          side: THREE.DoubleSide
+        });
+        const paperPocketMat = new THREE.MeshStandardMaterial({
+          color: 0xe9d6ae,
+          roughness: 0.84,
+          metalness: 0.04,
+          bumpMap: paperBump,
+          bumpScale: 0.018,
+          side: THREE.DoubleSide
+        });
+        const filigreeLinerMat = new THREE.MeshStandardMaterial({
+          map: linerTex,
+          roughness: 0.45,
+          metalness: 0.55,
+          side: THREE.DoubleSide
+        });
+        const antiqueGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xd9b35f,
+          metalness: 0.88,
+          roughness: 0.22,
+          emissive: 0x3f2a07,
+          emissiveIntensity: 0.35
+        });
+        const deepGoldEmbossMat = new THREE.MeshStandardMaterial({
+          color: 0x6f4b12,
+          metalness: 0.78,
+          roughness: 0.32
+        });
+
+        // ---------------------------------------------------------------------
+        // 3D ENVELOPE GROUP
+        // ---------------------------------------------------------------------
+        envGroup = new THREE.Group();
+        scene.add(envGroup);
+
+        const envW = 2.78;
+        const envH = 3.68;
+
+        // Back Panel
+        envGroup.add(new THREE.Mesh(new THREE.BoxGeometry(envW, envH, 0.07), paperOuterMat));
+
+        // Gold Filigree Inner Liner (visible inside pocket when flap opens)
+        const innerLinerMesh = new THREE.Mesh(new THREE.PlaneGeometry(envW - 0.14, envH - 0.14), filigreeLinerMat);
+        innerLinerMesh.position.z = 0.038;
+        envGroup.add(innerLinerMesh);
+
+        // High-Res 1200x1680 Portrait Invitation Card
+        const cardCanvas = document.createElement('canvas');
+        renderPortraitCard(cardCanvas);
+        const cardTex = new THREE.CanvasTexture(cardCanvas);
+        cardTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+        const cardFrontMat = new THREE.MeshStandardMaterial({
+          map: cardTex,
+          roughness: 0.52,
+          metalness: 0.05,
+          bumpMap: paperBump,
+          bumpScale: 0.008
+        });
+        const cardBackMat = new THREE.MeshStandardMaterial({
+          color: 0xf4e6c8,
+          roughness: 0.78,
+          bumpMap: paperBump,
+          bumpScale: 0.012
+        });
+
+        // Gilded-Edge 3D Card Box
+        cardMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(2.46, 3.44, 0.026),
+          [antiqueGoldMat, antiqueGoldMat, antiqueGoldMat, antiqueGoldMat, cardFrontMat, cardBackMat]
+        );
+        cardMesh.position.set(0, -0.02, 0.056);
+        envGroup.add(cardMesh);
+
+        // Front Pocket with V-Cutout
+        const pocketShape = new THREE.Shape();
+        pocketShape.moveTo(-envW / 2, envH / 2);
+        pocketShape.lineTo(0, -0.14);
+        pocketShape.lineTo(envW / 2, envH / 2);
+        pocketShape.lineTo(envW / 2, -envH / 2);
+        pocketShape.lineTo(-envW / 2, -envH / 2);
+        pocketShape.closePath();
+
+        const pocketMesh = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(pocketShape, { depth: 0.022, bevelEnabled: false }),
+          paperPocketMat
+        );
+        pocketMesh.position.z = 0.076;
+        envGroup.add(pocketMesh);
+
+        // Hinged Top Triangular Flap + Inner Gold Filigree Lining
+        flapGroup = new THREE.Group();
+        flapGroup.position.set(0, envH / 2, 0.106);
+        envGroup.add(flapGroup);
+
+        const flapShape = new THREE.Shape();
+        flapShape.moveTo(-envW / 2, 0);
+        flapShape.lineTo(envW / 2, 0);
+        flapShape.lineTo(0, -2.02);
+        flapShape.closePath();
+
+        const flapOuter = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(flapShape, { depth: 0.02, bevelEnabled: false }),
+          paperOuterMat
+        );
+        flapGroup.add(flapOuter);
+
+        // Filigree liner mounted on the inside of the flap (revealed when opened!)
+        const flapLinerShape = new THREE.Shape();
+        flapLinerShape.moveTo(-envW / 2 + 0.1, -0.04);
+        flapLinerShape.lineTo(envW / 2 - 0.1, -0.04);
+        flapLinerShape.lineTo(0, -1.86);
+        flapLinerShape.closePath();
+
+        const flapLiner = new THREE.Mesh(new THREE.ShapeGeometry(flapLinerShape), filigreeLinerMat);
+        flapLiner.position.z = -0.004;
+        flapGroup.add(flapLiner);
+
+        // ---------------------------------------------------------------------
+        // SCALLOPED ORGANIC 3D GOLD WAX SEAL WITH EMBOSSED HOUSE EMBLEM
+        // ---------------------------------------------------------------------
+        sealGroup = new THREE.Group();
+        sealGroup.position.set(0, -1.80, 0.045);
+        flapGroup.add(sealGroup);
+
+        const waxShape = new THREE.Shape();
+        const lobes = 14;
+        const ptsCount = 96;
+        for (let i = 0; i <= ptsCount; i++) {
+          const ang = (i / ptsCount) * Math.PI * 2;
+          const r = 0.37 + Math.sin(ang * lobes) * 0.022 + Math.cos(ang * 5) * 0.012;
+          const x = Math.cos(ang) * r;
+          const y = Math.sin(ang) * r;
+          if (i === 0) waxShape.moveTo(x, y);
+          else waxShape.lineTo(x, y);
+        }
+        const waxBody = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(waxShape, {
+            depth: 0.06,
+            bevelEnabled: true,
+            bevelThickness: 0.025,
+            bevelSize: 0.025,
+            bevelSegments: 4
+          }),
+          antiqueGoldMat
+        );
+        sealGroup.add(waxBody);
+
+        const waxInnerRing = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.026, 16, 48), antiqueGoldMat);
+        waxInnerRing.position.z = 0.075;
+        sealGroup.add(waxInnerRing);
+
+        // Raised Miniature House Emblem in Wax Center
+        const hShape = new THREE.Shape();
+        hShape.moveTo(-0.48, -0.45);
+        hShape.lineTo(-0.48, 0.05);
+        hShape.lineTo(-0.64, 0.05);
+        hShape.lineTo(0, 0.64);
+        hShape.lineTo(0.64, 0.05);
+        hShape.lineTo(0.48, 0.05);
+        hShape.lineTo(0.48, -0.45);
+        hShape.closePath();
+
+        const houseEmboss = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(hShape, { depth: 0.04, bevelEnabled: false }),
+          deepGoldEmbossMat
+        );
+        houseEmboss.scale.set(0.26, 0.26, 1);
+        houseEmboss.position.set(0, -0.02, 0.068);
+        sealGroup.add(houseEmboss);
+
+        // ---------------------------------------------------------------------
+        // ORNATE 3D VINTAGE GOLDEN KEY (Filigree Bow + Heart Motif + Collars)
+        // ---------------------------------------------------------------------
+        keyGroup = new THREE.Group();
+
+        // Main Outer Bow Ring
+        const mainBow = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.068, 20, 48), antiqueGoldMat);
+        mainBow.position.y = 1.08;
+        keyGroup.add(mainBow);
+
+        // Ornamental Clover Filigree Rings
+        [
+          [0, 1.48, 0.16],
+          [-0.36, 1.24, 0.15],
+          [0.36, 1.24, 0.15]
+        ].forEach(([fx, fy, fr]) => {
+          const rMesh = new THREE.Mesh(new THREE.TorusGeometry(fr, 0.038, 14, 32), antiqueGoldMat);
+          rMesh.position.set(fx, fy, 0);
+          keyGroup.add(rMesh);
+        });
+
+        // Heart Motif Inside Bow
+        const heartShape = new THREE.Shape();
+        heartShape.moveTo(0, -0.14);
+        heartShape.bezierCurveTo(-0.22, 0.02, -0.18, 0.24, 0, 0.10);
+        heartShape.bezierCurveTo(0.18, 0.24, 0.22, 0.02, 0, -0.14);
+        const keyHeart = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(heartShape, { depth: 0.045, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012 }),
+          antiqueGoldMat
+        );
+        keyHeart.position.set(0, 1.04, -0.022);
+        keyGroup.add(keyHeart);
+
+        // Turned Cylindrical Shaft & Decorative Collars
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.058, 1.92, 22), antiqueGoldMat);
+        shaft.position.y = -0.22;
+        keyGroup.add(shaft);
+
+        [0.66, 0.54, 0.10, -0.38].forEach((cy, idx) => {
+          const collar = new THREE.Mesh(
+            new THREE.TorusGeometry(idx === 0 ? 0.12 : 0.095, 0.032, 14, 28),
+            antiqueGoldMat
+          );
+          collar.rotation.x = Math.PI / 2;
+          collar.position.y = cy;
+          keyGroup.add(collar);
+        });
+
+        const tipBall = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), antiqueGoldMat);
+        tipBall.position.y = -1.20;
+        keyGroup.add(tipBall);
+
+        // Stepped Vintage Bit / Teeth
+        [
+          { w: 0.38, h: 0.11, x: 0.22, y: -1.00 },
+          { w: 0.25, h: 0.10, x: 0.15, y: -0.82 },
+          { w: 0.34, h: 0.11, x: 0.20, y: -0.64 },
+          { w: 0.18, h: 0.28, x: 0.32, y: -0.82 }
+        ].forEach((t) => {
+          const bit = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, 0.082), antiqueGoldMat);
+          bit.position.set(t.x, t.y, 0);
+          keyGroup.add(bit);
+        });
+
+        keyGroup.scale.set(0.76, 0.76, 0.76);
+        keyGroup.position.set(6.8, -1.2, -1.2);
+        keyGroup.rotation.z = 0.45;
+        scene.add(keyGroup);
+
+        // ---------------------------------------------------------------------
+        // DUAL 3D PARTICLE SYSTEM 1: 350 GOLDEN DUST / BOKEH PARTICLES
+        // ---------------------------------------------------------------------
+        const dustCount = 350;
+        const dustPositions = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount * 3; i += 3) {
+          dustPositions[i] = (Math.random() - 0.5) * 18;
+          dustPositions[i + 1] = (Math.random() - 0.5) * 16;
+          dustPositions[i + 2] = -6 + Math.random() * 11;
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        dustPoints = new THREE.Points(
+          dustGeo,
+          new THREE.PointsMaterial({
+            map: bokehSprite,
+            color: 0xf6d88b,
+            size: 0.24,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        scene.add(dustPoints);
+
+        // ---------------------------------------------------------------------
+        // DUAL 3D PARTICLE SYSTEM 2: 45 FLOATING CREAM & GOLD PETALS
+        // ---------------------------------------------------------------------
+        const petalShape = new THREE.Shape();
+        petalShape.moveTo(0, 0);
+        petalShape.bezierCurveTo(0.08, 0.06, 0.10, 0.18, 0, 0.26);
+        petalShape.bezierCurveTo(-0.10, 0.18, -0.08, 0.06, 0, 0);
+        const petalGeo = new THREE.ShapeGeometry(petalShape);
+
+        const creamPetalMat = new THREE.MeshStandardMaterial({
+          color: 0xfff7e6,
+          roughness: 0.65,
+          metalness: 0.1,
+          transparent: true,
+          opacity: 0.72,
+          side: THREE.DoubleSide
+        });
+        const goldPetalMat = new THREE.MeshStandardMaterial({
+          color: 0xe8c776,
+          roughness: 0.42,
+          metalness: 0.55,
+          transparent: true,
+          opacity: 0.68,
+          side: THREE.DoubleSide
+        });
+
+        for (let i = 0; i < 45; i++) {
+          const mesh = new THREE.Mesh(petalGeo, i % 3 === 0 ? goldPetalMat : creamPetalMat);
+          const s = 0.55 + Math.random() * 0.65;
+          mesh.scale.set(s, s, s);
+          mesh.position.set(
+            (Math.random() - 0.5) * 14,
+            (Math.random() - 0.5) * 12,
+            -4 + Math.random() * 7.5
+          );
+          mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          mesh.userData = {
+            speedY: 0.004 + Math.random() * 0.006,
+            swayAmp: 0.25 + Math.random() * 0.4,
+            swayFreq: 0.4 + Math.random() * 0.6,
+            rotSpeedX: (Math.random() - 0.5) * 0.015,
+            rotSpeedY: (Math.random() - 0.5) * 0.018,
+            baseX: mesh.position.x,
+            phase: Math.random() * Math.PI * 2
+          };
+          scene.add(mesh);
+          petalMeshes.push(mesh);
+        }
+
+        // ---------------------------------------------------------------------
+        // WAX SEAL GOLDEN SPARKLE BURST SYSTEM (Triggered on Tap)
+        // ---------------------------------------------------------------------
+        const burstCount = 90;
+        const burstPos = new Float32Array(burstCount * 3);
+        const burstGeo = new THREE.BufferGeometry();
+        burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
+        burstPoints = new THREE.Points(
+          burstGeo,
+          new THREE.PointsMaterial({
+            map: bokehSprite,
+            color: 0xffe49c,
+            size: 0.28,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        scene.add(burstPoints);
+
+        clock = new THREE.Clock();
+        handleResize();
+        animateLoop();
+      }
+
+      function triggerSealSparkleBurst() {
+        if (!burstPoints) return;
+        const posAttr = burstPoints.geometry.attributes.position;
+        burstVelocities = [];
+        for (let i = 0; i < posAttr.count; i++) {
+          posAttr.setXYZ(i, 0, 0.05, 0.35);
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.random() * Math.PI;
+          const speed = 0.04 + Math.random() * 0.11;
+          burstVelocities.push({
+            vx: Math.sin(phi) * Math.cos(theta) * speed,
+            vy: Math.cos(phi) * speed + 0.02,
+            vz: Math.sin(phi) * Math.sin(theta) * speed + 0.03
+          });
+        }
+        posAttr.needsUpdate = true;
+        burstLife = 1.0;
+        burstPoints.material.opacity = 1.0;
+      }
+
+      function handleResize() {
+        if (!renderer || !camera) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = w / h;
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+
+        camera.aspect = aspect;
+        const dist = Math.max(8.2, 3.85 / (0.728 * Math.min(aspect, 1.25)));
+        camera.position.set(0, 0, dist);
+        camera.updateProjectionMatrix();
+      }
+
+      function animateLoop() {
+        requestAnimationFrame(animateLoop);
+        if (!renderer) return;
+
+        const t = clock.getElapsedTime();
+
+        // 1. Upward drifting golden bokeh dust
+        const dPos = dustPoints.geometry.attributes.position;
+        for (let i = 0; i < dPos.count; i++) {
+          let y = dPos.getY(i) + 0.0045;
+          if (y > 8) y = -8;
+          dPos.setY(i, y);
+        }
+        dPos.needsUpdate = true;
+        dustPoints.rotation.y = t * 0.018;
+
+        // 2. Softly rotating botanical petals
+        for (let i = 0; i < petalMeshes.length; i++) {
+          const p = petalMeshes[i];
+          const u = p.userData;
+          p.position.y -= u.speedY;
+          if (p.position.y < -6.5) p.position.y = 6.5;
+          p.position.x = u.baseX + Math.sin(t * u.swayFreq + u.phase) * u.swayAmp;
+          p.rotation.x += u.rotSpeedX;
+          p.rotation.y += u.rotSpeedY;
+        }
+
+        // 3. Wax seal sparkle burst decay
+        if (burstLife > 0 && burstPoints) {
+          const bPos = burstPoints.geometry.attributes.position;
+          for (let i = 0; i < bPos.count; i++) {
+            const v = burstVelocities[i];
+            bPos.setXYZ(
+              i,
+              bPos.getX(i) + v.vx,
+              bPos.getY(i) + v.vy,
+              bPos.getZ(i) + v.vz
+            );
+            v.vy -= 0.0012; // subtle gravity
+          }
+          bPos.needsUpdate = true;
+          burstLife -= 0.016;
+          burstPoints.material.opacity = Math.max(0, burstLife);
+        }
+
+        // 4. Envelope / Opened Card & Key Choreography
+        if (!isOpened) {
+          envGroup.position.y = Math.sin(t * 1.35) * 0.08;
+          envGroup.rotation.y += (Math.sin(t * 0.6) * 0.16 + pointerX * 0.22 - envGroup.rotation.y) * 0.06;
+          envGroup.rotation.x += (0.08 + pointerY * 0.1 - envGroup.rotation.x) * 0.06;
+        } else {
+          const isMobile = window.innerWidth < 768;
+          const scrollFactor = Math.min(1, scrollProgress * 2.5);
+
+          const targetX = isMobile ? -scrollFactor * 0.55 : -scrollFactor * 2.65;
+          const targetY = 0.04 + Math.sin(t * 1.1) * 0.045;
+          const targetZ = (isMobile ? 1.55 : 1.75) - scrollFactor * 1.35;
+          const targetRotY = scrollFactor * (isMobile ? 0.36 : 0.68) + pointerX * 0.14;
+          const targetRotX = -pointerY * 0.08;
+
+          cardMesh.position.x += (targetX - cardMesh.position.x) * 0.07;
+          cardMesh.position.y += (targetY - cardMesh.position.y) * 0.07;
+          cardMesh.position.z += (targetZ - cardMesh.position.z) * 0.07;
+          cardMesh.rotation.y += (targetRotY - cardMesh.rotation.y) * 0.07;
+          cardMesh.rotation.x += (targetRotX - cardMesh.rotation.x) * 0.07;
+
+          // Golden Key orbits softly alongside scroll
+          const orbitAngle = scrollProgress * Math.PI * 1.4;
+          const keyX = (isMobile ? 1.55 : 2.4) * Math.cos(orbitAngle * 0.25);
+          const keyY = (0.28 - scrollProgress * 1.5) + Math.sin(t * 1.25) * 0.12;
+          const keyZ = 0.4 + Math.sin(orbitAngle) * 0.45;
+          keyGroup.position.x += (keyX - keyGroup.position.x) * 0.05;
+          keyGroup.position.y += (keyY - keyGroup.position.y) * 0.05;
+          keyGroup.position.z += (keyZ - keyGroup.position.z) * 0.05;
+          keyGroup.rotation.y = t * 0.65;
+        }
+
+        // Camera Parallax
+        camera.position.x += (pointerX * 0.4 - camera.position.x) * 0.04;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+      }
+
+      /* =======================================================================
+         OPEN INVITATION CHOREOGRAPHY + SCROLLTRIGGER
+         ======================================================================= */
+      function unlockScrollStory() {
+        storyContainer.classList.add('active');
+        document.body.style.overflowY = 'auto';
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          ScrollTrigger.getAll().forEach((st) => st.kill());
+
+          ScrollTrigger.create({
+            trigger: '#story-container',
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: (self) => {
+              scrollProgress = self.progress;
+              vignetteEl.style.opacity = String(0.32 + Math.min(0.58, self.progress * 1.4));
+            }
+          });
+
+          if (!prefersReducedMotion) {
+            gsap.utils.toArray('.reveal-block').forEach((el) => {
+              gsap.fromTo(
+                el,
+                { y: 46, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.95,
+                  ease: 'power3.out',
+                  scrollTrigger: {
+                    trigger: el,
+                    start: 'top 86%',
+                    once: true
+                  }
+                }
+              );
+            });
+          }
+          ScrollTrigger.refresh();
+        }
+      }
+
+      function openInvitation() {
+        if (isOpened) return;
+        isOpened = true;
+        entryGate.classList.add('hidden-gate');
+
+        // Start celebratory harp glissando + smooth BGM
+        bgm.playCelebratoryGlissando();
+        setTimeout(() => bgm.play(), 650);
+
+        if (!renderer) {
+          unlockScrollStory();
+          return;
+        }
+
+        const speed = prefersReducedMotion ? 0.25 : 1;
+        const isMobile = window.innerWidth < 768;
+
+        triggerSealSparkleBurst();
+
+        const tl = gsap.timeline({ onComplete: unlockScrollStory });
+        tl.to(envGroup.rotation, { x: 0, y: 0, duration: 0.45 * speed, ease: 'power2.out' }, 0)
+          // 1. Wax seal melts & scales away after sparkle burst
+          .to(sealGroup.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.45 * speed, ease: 'back.in(2.2)' }, 0.1 * speed)
+          // 2. Top flap unfolds revealing antique gold filigree inner liner
+          .to(flapGroup.rotation, { x: -Math.PI * 0.96, duration: 1.05 * speed, ease: 'power2.inOut' }, 0.3 * speed)
+          // 3. Portrait invitation card rises out of envelope
+          .to(cardMesh.position, { y: 2.38, duration: 0.95 * speed, ease: 'power2.out' }, 1.1 * speed)
+          // 4. Detach card to scene root, glide forward to hero position
+          .add(() => {
+            scene.attach(cardMesh);
+          }, 2.02 * speed)
+          .to(cardMesh.position, { x: 0, y: 0.04, z: isMobile ? 1.55 : 1.75, duration: 1.25 * speed, ease: 'power3.inOut' }, 2.04 * speed)
+          .to(cardMesh.scale, { x: isMobile ? 1.08 : 1.12, y: isMobile ? 1.08 : 1.12, z: 1.1, duration: 1.25 * speed, ease: 'power3.inOut' }, 2.04 * speed)
+          // 5. Envelope drifts gracefully downward
+          .to(envGroup.position, { y: -7.0, z: -2.4, duration: 1.35 * speed, ease: 'power3.inOut' }, 2.04 * speed)
+          .to(envGroup.rotation, { x: 0.45, duration: 1.35 * speed, ease: 'power2.inOut' }, 2.04 * speed)
+          // 6. Ornate golden key glides into scene
+          .to(keyGroup.position, { x: isMobile ? 1.55 : 2.4, y: 0.28, z: 0.4, duration: 1.4 * speed, ease: 'power2.out' }, 2.3 * speed);
+      }
+
+      function replayInvitation() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => {
+          isOpened = false;
+          scrollProgress = 0;
+          vignetteEl.style.opacity = '0.35';
+          storyContainer.classList.remove('active');
+          document.body.style.overflowY = 'hidden';
+
+          if (renderer && envGroup && cardMesh) {
+            envGroup.position.set(0, 0, 0);
+            envGroup.rotation.set(0.08, 0, 0);
+            flapGroup.rotation.set(0, 0, 0);
+            sealGroup.scale.set(1, 1, 1);
+
+            envGroup.add(cardMesh);
+            cardMesh.position.set(0, -0.02, 0.056);
+            cardMesh.rotation.set(0, 0, 0);
+            cardMesh.scale.set(1, 1, 1);
+
+            keyGroup.position.set(6.8, -1.2, -1.2);
+          }
+          entryGate.classList.remove('hidden-gate');
+        }, 450);
+      }
+
+      // Gate & Interaction Listeners
+      entryGate.addEventListener('click', openInvitation);
+      entryGate.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+      $('btn-replay').addEventListener('click', replayInvitation);
+
+      window.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma !== null && e.beta !== null) {
+          pointerX = Math.max(-1, Math.min(1, e.gamma / 30));
+          pointerY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+        }
+      });
+      window.addEventListener('resize', handleResize);
+
+      /* =======================================================================
+         LIVE COUNTDOWN TIMER
+         ======================================================================= */
+      function updateCountdown() {
+        const diff = EVENT_TIMESTAMP - Date.now();
+        if (diff <= 0) {
+          $('countdown-grid').classList.add('hidden');
+          $('countdown-done').classList.remove('hidden');
+          return;
+        }
+        $('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        $('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        $('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        $('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =======================================================================
+         ADD TO CALENDAR (.ics), WHATSAPP RSVP & SHARE
+         ======================================================================= */
+      $('btn-calendar').addEventListener('click', () => {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Unais and Rahmath//Housewarming Invitation//EN',
+          'BEGIN:VEVENT',
+          'DTSTART;TZID=Asia/Kolkata:20261128T050000',
+          'DTEND;TZID=Asia/Kolkata:20261128T100000',
+          'SUMMARY:Housewarming of Unais & Rahmath (Razana & Zahra)',
+          'DESCRIPTION:Bismillah — You are warmly invited to the Housewarming of Unais & Rahmath, Razana & Zahra. In sha Allah.',
+          'LOCATION:Vengad, Kerala',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Housewarming-Unais-Rahmath.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      $('rsvp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guestName = $('guest-name').value.trim();
+        const guestCount = $('guest-count').value;
+        const intro = guestName ? `Assalamu alaikum, this is ${guestName}.` : 'Assalamu alaikum!';
+        const msg = `${intro} I will attend the Housewarming of Unais & Rahmath (Razana & Zahra) on 28 November 2026 in Vengad (${guestCount}), In sha Allah.`;
+        const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/';
+        window.open(`${base}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      $('btn-share').addEventListener('click', async () => {
+        const shareData = {
+          title: 'Housewarming Invitation — Unais ♥ Rahmath',
+          text: 'Bismillah — You are cordially invited to the Housewarming of Unais & Rahmath (Razana & Zahra) on 28 November 2026, 5.00 am to 10.00 am at Vengad. In sha Allah.',
+          url: window.location.href
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            // Fall through to clipboard copy
+          }
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = `${shareData.text} ${shareData.url}`;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Invitation link copied to clipboard!');
+        } catch (err) {
+          showToast('Copy the page URL to share!');
+        }
+      });
+
+      /* =======================================================================
+         BOOT AFTER FONTS LOAD
+         ======================================================================= */
+      window.addEventListener('load', () => {
+        Promise.all([
+          document.fonts.load('700 62px "Amiri"', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ إِنْ شَاءَ اللَّهُ'),
+          document.fonts.load('400 156px "Great Vibes"', 'House warming'),
+          document.fonts.load('700 88px "Cormorant Garamond"', 'Unais Rahmath Razana Zahra Vengad')
+        ])
+          .catch(() => {})
+          .finally(() => {
+            initThreeScene();
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
